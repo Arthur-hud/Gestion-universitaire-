@@ -63,6 +63,19 @@ class User extends Authenticatable
     }
 
     /**
+     * Get courses the student is enrolled in.
+     */
+    public function courses()
+    {
+        return $this->belongsToMany(Course::class, 'course_user');
+    }
+
+    public function scolarite(): \Illuminate\Database\Eloquent\Relations\HasOne
+    {
+        return $this->hasOne(Scolarite::class, 'student_id');
+    }
+
+    /**
      * The attributes that should be hidden for serialization.
      *
      * @var list<string>
